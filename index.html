@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Find neighborhood news and community resources near you.">
+    <title>Commonplace — Your neighborhood, connected</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Commonplace home">
+        <span class="brand-mark" aria-hidden="true">⌂</span>
+        commonplace<span class="brand-period">.</span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <div class="view-toggle" role="tablist" aria-label="Choose a section">
+          <button class="view-toggle-button active" id="news-tab" type="button" role="tab" aria-selected="true" aria-controls="news-view" data-view="news">Community News</button>
+          <button class="view-toggle-button" id="resources-tab" type="button" role="tab" aria-selected="false" aria-controls="resources-view" data-view="resources">Find Resources</button>
+          <button class="view-toggle-button" id="map-tab" type="button" role="tab" aria-selected="false" aria-controls="map-view" data-view="map">Google Maps</button>
+        </div>
+      </nav>
+      <button class="location-button" id="location-button" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 6.7c0 3.5-5 7.6-5 7.6S3 10.2 3 6.7a5 5 0 1 1 10 0Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6.5" r="1.6" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span id="location-label">Portland, OR</span>
+        <span aria-hidden="true">⌄</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="page-view news-view" id="news-view" role="tabpanel" aria-labelledby="news-tab">
+        <div class="section-intro">
+          <div class="section-kicker"><span class="kicker-line"></span> YOUR NEIGHBORHOOD, CONNECTED</div>
+          <h1>A little closer to <span>home.</span></h1>
+          <p>Community updates, helpful places, and good things happening nearby.</p>
+        </div>
+        <article class="hero winter-feature" aria-labelledby="welcome-heading">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> WINTER COMMUNITY UPDATE · SAMPLE</div>
+          <h2 id="welcome-heading">A warmer welcome this winter</h2>
+          <p class="hero-copy">Explore sample updates about warm spaces, meals, and local winter support.</p>
+          <button class="hero-link" type="button" data-view="resources">Find winter resources <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="winter-story">
+          <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=85" alt="A welcoming shelter building in winter" fetchpriority="high">
+          <span class="winter-story-label"><span class="live-dot"></span> WARM SPACES · MEALS · SUPPORT</span>
+          <span class="winter-story-title">A place to find a little warmth</span>
+          <span class="winter-story-copy">Sample feature · Confirm current services before visiting.</span>
+        </div>
+        </article>
+        <div class="community-heading">
+          <div>
+            <div class="section-kicker"><span class="kicker-line"></span> AROUND THE COMMUNITY</div>
+            <h2>Community News</h2>
+            <p>A sample roundup of the kinds of updates you can find nearby.</p>
+          </div>
+        </div>
+        <p class="sample-news-note">Illustrative community news for this demo, not live reporting.</p>
+        <div id="news-grid" class="news-grid"></div>
+      </section>
+
+      <section class="page-view resources-view" id="resources-view" role="tabpanel" aria-labelledby="resources-tab" hidden>
+        <div class="section-intro">
+          <div class="section-kicker"><span class="kicker-line"></span> FIND LOCAL SUPPORT</div>
+          <h1>Resources for what <span>you need.</span></h1>
+          <p>Search a need or browse sample Portland-area options. Each listing explains what to expect.</p>
+        </div>
+        <form class="search-bar" id="search-form" role="search">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5"/><path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <label class="sr-only" for="resource-search">Search resources</label>
+          <input id="resource-search" type="search" placeholder="Try “school”, “food”, or “winter shelter”" autocomplete="off">
+          <label class="sr-only" for="resource-location">City or ZIP for Google Maps search</label>
+          <input class="location-search" id="resource-location" type="search" value="Portland, OR" placeholder="City or ZIP">
+          <button class="search-submit" type="submit">Search</button>
+        </form>
+        <button class="map-results-link" id="show-map-results" type="button">See nearby places on Google Maps <span aria-hidden="true">→</span></button>
+        <div class="browse-row">
+          <div class="category-list" role="group" aria-label="Filter by resource category">
+            <button class="category-chip active" type="button" data-category="All resources" aria-pressed="true">All resources</button>
+            <button class="category-chip" type="button" data-category="Community centers" aria-pressed="false">Community</button>
+            <button class="category-chip" type="button" data-category="Food & markets" aria-pressed="false">Food</button>
+            <button class="category-chip" type="button" data-category="Schools & family" aria-pressed="false">Schools & family</button>
+            <button class="category-chip" type="button" data-category="Jobs & learning" aria-pressed="false">Jobs & learning</button>
+            <button class="category-chip" type="button" data-category="Shelters & safety" aria-pressed="false">Shelter</button>
+            <button class="category-chip" type="button" data-category="Health & care" aria-pressed="false">Health</button>
+            <button class="category-chip" type="button" data-category="Libraries & public spaces" aria-pressed="false">Libraries</button>
+          </div>
+          <label class="sort-control">
+            <span class="sr-only">Sort resources</span>
+            <select id="sort-select" aria-label="Sort resources">
+              <option value="recommended">Recommended</option>
+              <option value="distance">Nearest</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+        <p class="resource-location-note">Showing Portland sample listings. Change the city or ZIP above to search Google Maps for places in another area.</p>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="resource-grid" id="resource-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">⌕</div>
+          <h3>No matching sample listings</h3>
+          <p>Try a different search or browse all sample resources.</p>
+          <button class="reset-button" id="reset-search" type="button">Show all resources</button>
+        </div>
+        <p class="listings-note"><span class="info-icon" aria-hidden="true">i</span> Sample directory only; listings are illustrative, not verified or live. Use Google Maps to explore actual places near another city or ZIP.</p>
+      </section>
+
+      <section class="page-view map-section" id="map-view" role="tabpanel" aria-labelledby="map-tab" hidden>
+        <div class="section-intro">
+          <div class="section-kicker"><span class="kicker-line"></span> EXPLORE THE AREA</div>
+          <h1>Find your way <span>nearby.</span></h1>
+          <p>Search Google Maps for places and services around a city or ZIP code.</p>
+        </div>
+        <div class="map-heading">
+          <div>
+            <h2 id="map-heading">Google Maps near <span id="map-location-label">Portland, OR</span></h2>
+            <p>Search or zoom the map to find nearby community services.</p>
+          </div>
+          <form id="map-search-form" class="map-search-form">
+            <label class="sr-only" for="map-query">Place or service to find</label>
+            <input id="map-query" type="search" value="community resources" placeholder="Place or service">
+            <label class="sr-only" for="map-location-input">City or ZIP code</label>
+            <input id="map-location-input" type="search" value="Portland, OR" placeholder="City or ZIP code">
+            <button class="search-submit" type="submit">Search map</button>
+          </form>
+        </div>
+        <iframe id="google-map" class="resource-map" title="Google Maps search for community resources near Portland, Oregon" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=community%20resources%20near%20Portland%2C%20OR&output=embed"></iframe>
+        <p class="map-caption">Map results are provided by Google Maps. Search results and availability may change.</p>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">⌂</span> commonplace<span class="brand-period">.</span></a>
+      <span class="footer-tagline">A friendly guide to the place we call home.</span>
+      <span class="footer-credit">Made for neighbors <span aria-hidden="true">♥</span></span>
+    </footer>
+
+    <dialog class="location-dialog" id="location-dialog">
+      <form class="dialog-close-form" method="dialog"><button class="dialog-close" aria-label="Close location dialog">×</button></form>
+      <div class="section-kicker">YOUR NEIGHBORHOOD</div>
+      <h2>Set your location</h2>
+      <p>Choose an area to update the Google Maps search. The sample directory remains based in Portland.</p>
+      <form id="location-form">
+        <label for="location-input">City or neighborhood</label>
+        <input id="location-input" type="text" required>
+        <button class="dialog-submit" type="submit">Update location <span aria-hidden="true">→</span></button>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
