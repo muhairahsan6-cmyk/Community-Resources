@@ -35,44 +35,33 @@
       <section class="page-view news-view" id="news-view" role="tabpanel" aria-labelledby="news-tab">
         <div class="section-intro">
           <div class="section-kicker"><span class="kicker-line"></span> YOUR NEIGHBORHOOD, CONNECTED</div>
-          <h1>A little closer to <span>home.</span></h1>
-          <p>Community updates, helpful places, and good things happening nearby.</p>
+          <h1>Recent stories from <span>your area.</span></h1>
+          <p>Local headlines and community reporting published in the last 30 days.</p>
         </div>
-        <article class="hero winter-feature" aria-labelledby="welcome-heading">
-        <div class="hero-content">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> WINTER COMMUNITY UPDATE · SAMPLE</div>
-          <h2 id="welcome-heading">A warmer welcome this winter</h2>
-          <p class="hero-copy">Explore sample updates about warm spaces, meals, and local winter support.</p>
-          <button class="hero-link" type="button" data-view="resources">Find winter resources <span aria-hidden="true">→</span></button>
-        </div>
-        <div class="winter-story">
-          <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=85" alt="A welcoming shelter building in winter" fetchpriority="high">
-          <span class="winter-story-label"><span class="live-dot"></span> WARM SPACES · MEALS · SUPPORT</span>
-          <span class="winter-story-title">A place to find a little warmth</span>
-          <span class="winter-story-copy">Sample feature · Confirm current services before visiting.</span>
-        </div>
-        </article>
         <div class="community-heading">
           <div>
-            <div class="section-kicker"><span class="kicker-line"></span> AROUND THE COMMUNITY</div>
-            <h2>Community News</h2>
-            <p>A sample roundup of the kinds of updates you can find nearby.</p>
+            <div class="section-kicker"><span class="kicker-line"></span> RECENT LOCAL COVERAGE</div>
+            <h2>Community News near <span id="news-location-label">Portland, OR</span></h2>
+            <p>Headlines, publishers, and dates from Google News search results.</p>
           </div>
+          <button class="reset-button refresh-news" id="refresh-news" type="button">Refresh news</button>
         </div>
-        <p class="sample-news-note">Illustrative community news for this demo, not live reporting.</p>
+        <p class="news-source-note">Only results dated within the last 30 days are shown. News search is provided by Google News; availability and local relevance vary. The selected area is sent to search providers to fetch results.</p>
+        <p class="live-status" id="news-status" role="status" aria-live="polite">Loading recent local headlines…</p>
         <div id="news-grid" class="news-grid"></div>
+        <a class="provider-link" id="news-provider-link" href="https://news.google.com/" target="_blank" rel="noopener noreferrer" hidden>Search this area on Google News <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="page-view resources-view" id="resources-view" role="tabpanel" aria-labelledby="resources-tab" hidden>
         <div class="section-intro">
           <div class="section-kicker"><span class="kicker-line"></span> FIND LOCAL SUPPORT</div>
           <h1>Resources for what <span>you need.</span></h1>
-          <p>Search a need or browse sample Portland-area options. Each listing explains what to expect.</p>
+          <p>Explore named places mapped near your city or ZIP. Search by need to see what each place may offer.</p>
         </div>
         <form class="search-bar" id="search-form" role="search">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5"/><path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           <label class="sr-only" for="resource-search">Search resources</label>
-          <input id="resource-search" type="search" placeholder="Try “school”, “food”, or “winter shelter”" autocomplete="off">
+          <input id="resource-search" type="search" placeholder="Try “school”, “food”, or “shelter”" autocomplete="off">
           <label class="sr-only" for="resource-location">City or ZIP for Google Maps search</label>
           <input class="location-search" id="resource-location" type="search" value="Portland, OR" placeholder="City or ZIP">
           <button class="search-submit" type="submit">Search</button>
@@ -81,10 +70,10 @@
         <div class="browse-row">
           <div class="category-list" role="group" aria-label="Filter by resource category">
             <button class="category-chip active" type="button" data-category="All resources" aria-pressed="true">All resources</button>
-            <button class="category-chip" type="button" data-category="Community centers" aria-pressed="false">Community</button>
-            <button class="category-chip" type="button" data-category="Food & markets" aria-pressed="false">Food</button>
-            <button class="category-chip" type="button" data-category="Schools & family" aria-pressed="false">Schools & family</button>
-            <button class="category-chip" type="button" data-category="Jobs & learning" aria-pressed="false">Jobs & learning</button>
+            <button class="category-chip" type="button" data-category="Community & faith" aria-pressed="false">Community & faith</button>
+            <button class="category-chip" type="button" data-category="Food support" aria-pressed="false">Food</button>
+            <button class="category-chip" type="button" data-category="Schools & learning" aria-pressed="false">Schools & learning</button>
+            <button class="category-chip" type="button" data-category="Jobs & support" aria-pressed="false">Jobs & support</button>
             <button class="category-chip" type="button" data-category="Shelters & safety" aria-pressed="false">Shelter</button>
             <button class="category-chip" type="button" data-category="Health & care" aria-pressed="false">Health</button>
             <button class="category-chip" type="button" data-category="Libraries & public spaces" aria-pressed="false">Libraries</button>
@@ -98,16 +87,18 @@
             </select>
           </label>
         </div>
-        <p class="resource-location-note">Showing Portland sample listings. Change the city or ZIP above to search Google Maps for places in another area.</p>
+        <p class="resource-location-note">Places are sourced from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Search covers a 5-mile area and up to 40 matches per search phrase; map coverage varies, so results may not include every local option.</p>
+        <p class="live-status" id="resource-status" role="status" aria-live="polite">Loading places near Portland, OR…</p>
         <p class="result-count" id="result-count" aria-live="polite"></p>
         <div class="resource-grid" id="resource-grid"></div>
         <div class="empty-state" id="empty-state" hidden>
           <div class="empty-icon" aria-hidden="true">⌕</div>
-          <h3>No matching sample listings</h3>
-          <p>Try a different search or browse all sample resources.</p>
+          <h3>No matching places found</h3>
+          <p>Try another search or category. You can also search Google Maps for more options.</p>
           <button class="reset-button" id="reset-search" type="button">Show all resources</button>
         </div>
-        <p class="listings-note"><span class="info-icon" aria-hidden="true">i</span> Sample directory only; listings are illustrative, not verified or live. Use Google Maps to explore actual places near another city or ZIP.</p>
+        <button class="show-more-button" id="show-more-resources" type="button" hidden>Show more places</button>
+        <p class="listings-note"><span class="info-icon" aria-hidden="true">i</span> Live map listings are community-maintained, not verified service recommendations. Descriptions explain the mapped place type; confirm services, hours, access, and availability with each organization.</p>
       </section>
 
       <section class="page-view map-section" id="map-view" role="tabpanel" aria-labelledby="map-tab" hidden>
@@ -145,10 +136,10 @@
       <form class="dialog-close-form" method="dialog"><button class="dialog-close" aria-label="Close location dialog">×</button></form>
       <div class="section-kicker">YOUR NEIGHBORHOOD</div>
       <h2>Set your location</h2>
-      <p>Choose an area to update the Google Maps search. The sample directory remains based in Portland.</p>
+      <p>Choose an area to refresh local news and nearby mapped resources. Your city or ZIP is sent to OpenStreetMap/Nominatim and Google News through RSS2JSON to retrieve results.</p>
       <form id="location-form">
-        <label for="location-input">City or neighborhood</label>
-        <input id="location-input" type="text" required>
+        <label for="location-input">City, neighborhood, or US ZIP code</label>
+        <input id="location-input" type="text" placeholder="City or ZIP code" required>
         <button class="dialog-submit" type="submit">Update location <span aria-hidden="true">→</span></button>
       </form>
     </dialog>

@@ -1,375 +1,468 @@
-const resources = [
-  {
-    name: "Eastside Community Center",
-    category: "Community centers",
-    icon: "🏡",
-    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80",
-    coordinates: [45.5147, -122.6532],
-    badge: "Winter support",
-    badgeStyle: "warm",
-    description: "A welcoming neighborhood hub with warm gear, hot lunches, and a place to get out of the cold.",
-    distance: 0.6,
-    address: "532 SE 12th Ave",
-    schedule: "Mon–Sat · 9 am–6 pm",
-    tag: "Warm space · Meals · All welcome",
-    search: "warming shelter winter clothing coat cold community center lunch"
-  },
-  {
-    name: "Sunrise Community Market",
-    category: "Food & markets",
-    icon: "🥕",
-    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80",
-    coordinates: [45.5201, -122.6561],
-    badge: "Fresh & local",
-    badgeStyle: "",
-    description: "A neighborhood market with affordable produce, pantry staples, and locally grown favorites.",
-    distance: 0.9,
-    address: "814 SE Belmont St",
-    schedule: "Tue–Sun · 8 am–7 pm",
-    tag: "Groceries · Fresh produce · SNAP",
-    search: "food market grocery groceries produce fruits vegetables fresh snap affordable"
-  },
-  {
-    name: "Rose City Job & Skills Hub",
-    category: "Jobs & learning",
-    icon: "🌱",
-    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
-    coordinates: [45.5312, -122.6615],
-    badge: "Career support",
-    badgeStyle: "",
-    description: "Friendly, one-on-one help with job searches, résumé building, interview practice, and career training.",
-    distance: 1.2,
-    address: "1220 NE Martin Luther King Jr Blvd",
-    schedule: "Mon–Fri · 9 am–5 pm",
-    tag: "Job search · Training · Free",
-    search: "jobs job company careers resume interview training employment work"
-  },
-  {
-    name: "Lents Family Learning Center",
-    category: "Schools & family",
-    icon: "🎒",
-    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
-    coordinates: [45.4812, -122.6006],
-    badge: "For families",
-    badgeStyle: "",
-    description: "After-school tutoring, early learning activities, and family support for kids and caregivers.",
-    distance: 1.7,
-    address: "910 SE 60th Ave",
-    schedule: "Mon–Fri · 8 am–5 pm",
-    tag: "Schools · After-school · Families",
-    search: "school schools child children kids tutoring after school childcare family early learning"
-  },
-  {
-    name: "NeighborShare Food Pantry",
-    category: "Food & markets",
-    icon: "🧺",
-    image: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80",
-    coordinates: [45.5594, -122.6664],
-    badge: "No-cost groceries",
-    badgeStyle: "",
-    description: "A community-run food pantry where neighbors can pick up groceries and essential pantry items.",
-    distance: 2.1,
-    address: "1845 N Williams Ave",
-    schedule: "Wed & Sat · 10 am–2 pm",
-    tag: "Food pantry · Groceries · Free",
-    search: "food pantry free groceries meals food bank essentials"
-  },
-  {
-    name: "Bridgeway Community College",
-    category: "Jobs & learning",
-    icon: "📚",
-    image: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
-    coordinates: [45.5163, -122.5872],
-    badge: "Learn something new",
-    badgeStyle: "",
-    description: "Explore practical classes, adult education, and welcoming support for your next learning goal.",
-    distance: 2.8,
-    address: "7700 SE Division St",
-    schedule: "Mon–Fri · 8:30 am–6 pm",
-    tag: "Education · Adult learning · Skills",
-    search: "college school class adult education learning course skills career"
-  },
-  {
-    name: "Harmony Community School",
-    category: "Schools & family",
-    icon: "🎒",
-    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
-    coordinates: [45.5068, -122.6754],
-    badge: "Student support",
-    badgeStyle: "",
-    description: "A welcoming school option for families looking for a supportive, community-minded learning environment.",
-    distance: 1.4,
-    address: "Central Portland · Sample listing",
-    schedule: "Contact school for hours",
-    tag: "School · Families · Learning",
-    search: "school schools child children kids tutoring family harmony"
-  },
-  {
-    name: "BASIS Academy",
-    category: "Schools & family",
-    icon: "📘",
-    image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80",
-    coordinates: [45.5264, -122.6815],
-    badge: "Advanced academics",
-    badgeStyle: "",
-    description: "A school choice to explore if you are seeking a challenging, college-preparatory academic program.",
-    distance: 1.8,
-    address: "Northwest Portland · Sample listing",
-    schedule: "Contact school for hours",
-    tag: "School · College prep · Academics",
-    search: "school schools child children kids tutoring family basis advanced academics college prep"
-  },
-  {
-    name: "Portland Winter Welcome",
-    category: "Shelters & safety",
-    icon: "🧣",
-    image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80",
-    badge: "Winter shelter",
-    badgeStyle: "warm",
-    description: "A sample overnight shelter listing for people seeking a warm indoor place; check availability and intake requirements first.",
-    distance: 1.1,
-    address: "Central Portland · Sample listing",
-    schedule: "Seasonal · Confirm hours",
-    tag: "Shelter · Warmth · Seasonal",
-    search: "winter shelter homeless housing cold warming overnight"
-  },
-  {
-    name: "North Portland Family Shelter",
-    category: "Shelters & safety",
-    icon: "🏠",
-    image: "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80",
-    badge: "Family support",
-    badgeStyle: "warm",
-    description: "A sample family-shelter option to investigate for temporary housing, referrals, and family-centered support.",
-    distance: 2.4,
-    address: "North Portland · Sample listing",
-    schedule: "Contact for availability",
-    tag: "Family shelter · Referrals",
-    search: "shelter family housing homeless safe temporary"
-  },
-  {
-    name: "Neighborhood Health Access",
-    category: "Health & care",
-    icon: "🩺",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80",
-    badge: "Health services",
-    badgeStyle: "",
-    description: "A sample community clinic listing for people looking for primary care, health screenings, or help finding a provider.",
-    distance: 1.3,
-    address: "Southeast Portland · Sample listing",
-    schedule: "Call to confirm appointments",
-    tag: "Clinic · Primary care · Referrals",
-    search: "health clinic doctor medical care dentist community"
-  },
-  {
-    name: "East County Family Clinic",
-    category: "Health & care",
-    icon: "✚",
-    image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=900&q=80",
-    badge: "Family wellness",
-    badgeStyle: "",
-    description: "A sample family-health option to explore for wellness visits, care navigation, and family health resources.",
-    distance: 2.6,
-    address: "East Portland · Sample listing",
-    schedule: "Contact for appointments",
-    tag: "Family health · Care navigation",
-    search: "health clinic family wellness care doctor"
-  },
-  {
-    name: "Belmont Neighborhood Library",
-    category: "Libraries & public spaces",
-    icon: "📖",
-    image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",
-    badge: "Free to explore",
-    badgeStyle: "",
-    description: "A sample public-library listing for free books, study space, public computers, and community programs.",
-    distance: 0.8,
-    address: "Southeast Portland · Sample listing",
-    schedule: "Check current branch hours",
-    tag: "Library · Wi-Fi · Programs",
-    search: "library books computer wifi study community free"
-  },
-  {
-    name: "Northside Learning Library",
-    category: "Libraries & public spaces",
-    icon: "📚",
-    image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=80",
-    badge: "Study & connect",
-    badgeStyle: "",
-    description: "A sample library option for quiet study, internet access, homework support, and activities for all ages.",
-    distance: 2.2,
-    address: "North Portland · Sample listing",
-    schedule: "Check current branch hours",
-    tag: "Study space · Internet · Youth",
-    search: "library study homework internet computer kids youth"
-  },
-  {
-    name: "Lents Youth & Family Center",
-    category: "Community centers",
-    icon: "🤝",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
-    badge: "All ages welcome",
-    badgeStyle: "",
-    description: "A sample community space to explore for youth activities, family events, and connections to local support.",
-    distance: 2.5,
-    address: "Lents · Sample listing",
-    schedule: "Contact for program times",
-    tag: "Youth · Families · Activities",
-    search: "community center youth kids families activities"
-  },
-  {
-    name: "Portland Pantry Network",
-    category: "Food & markets",
-    icon: "🥫",
-    image: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80",
-    badge: "Food assistance",
-    badgeStyle: "",
-    description: "A sample food-assistance listing for people seeking groceries, pantry staples, and information about eligibility.",
-    distance: 1.9,
-    address: "Central Portland · Sample listing",
-    schedule: "Confirm distribution hours",
-    tag: "Food pantry · Groceries · Referrals",
-    search: "food assistance pantry groceries meals hunger free"
-  },
-  {
-    name: "Rose City Career Workshop",
-    category: "Jobs & learning",
-    icon: "💼",
-    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
-    badge: "Job search help",
-    badgeStyle: "",
-    description: "A sample employment-support option for résumé feedback, job-search guidance, and interview practice.",
-    distance: 1.6,
-    address: "Central Portland · Sample listing",
-    schedule: "Ask about upcoming sessions",
-    tag: "Employment · Résumé · Workshops",
-    search: "job employment resume careers interview work training"
-  },
-  {
-    name: "Portland Early Learners",
-    category: "Schools & family",
-    icon: "🧩",
-    image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80",
-    badge: "Early learning",
-    badgeStyle: "",
-    description: "A sample early-learning resource to explore for preschool activities, caregiver information, and child development support.",
-    distance: 2.9,
-    address: "Portland · Sample listing",
-    schedule: "Contact for program details",
-    tag: "Preschool · Caregivers · Children",
-    search: "school preschool early learning child childcare family"
-  }
-];
-
-const communityNews = [
-  {
-    category: "WINTER SUPPORT",
-    title: "A warmer welcome this winter",
-    summary: "Local community spaces are sharing warm meals, welcoming indoor spaces, and winter support. Check the latest hours before heading out.",
-    image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80",
-    alt: "A welcoming shelter building in winter",
-    link: "Community centers"
-  },
-  {
-    category: "FOOD & NEIGHBORS",
-    title: "Fresh food, right around the corner",
-    summary: "Find affordable produce, neighborhood markets, and a community pantry offering no-cost grocery support.",
-    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80",
-    alt: "Fresh fruit and vegetables at a local market",
-    link: "Food & markets"
-  },
-  {
-    category: "FAMILIES & LEARNING",
-    title: "A little help with the next school day",
-    summary: "Explore local learning support and school options, from family-friendly programs to advanced academics.",
-    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
-    alt: "A bright classroom ready for students",
-    link: "Schools & family"
-  },
-  {
-    category: "SHELTER & SAFETY",
-    title: "Know where to look for a warm place",
-    summary: "A sample guide to checking seasonal shelter availability, access requirements, and local referral support.",
-    image: "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80",
-    alt: "A warm indoor living space",
-    link: "Shelters & safety"
-  },
-  {
-    category: "HEALTH & CARE",
-    title: "Finding a place to start with care",
-    summary: "Explore sample community-clinic options and the kinds of primary-care and referral questions to ask.",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80",
-    alt: "A healthcare professional reviewing information",
-    link: "Health & care"
-  },
-  {
-    category: "LIBRARIES & LEARNING",
-    title: "A quiet place to read, study, or connect",
-    summary: "Libraries can offer books, internet access, study space, and free activities for neighbors of all ages.",
-    image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",
-    alt: "Shelves of books in a library",
-    link: "Libraries & public spaces"
-  },
-  {
-    category: "JOBS & SKILLS",
-    title: "Small steps toward your next opportunity",
-    summary: "A sample roundup of résumé help, interview practice, adult classes, and career-support options.",
-    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
-    alt: "People collaborating at a table",
-    link: "Jobs & learning"
-  },
-  {
-    category: "FOOD & NEIGHBORS",
-    title: "Where to start when groceries are tight",
-    summary: "Look into local pantry hours, grocery programs, and what to bring before visiting a food resource.",
-    image: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80",
-    alt: "Groceries being packed into a food donation box",
-    link: "Food & markets"
-  },
-  {
-    category: "YOUTH & FAMILIES",
-    title: "After-school places to learn and belong",
-    summary: "A sample guide to youth activities, homework help, and welcoming places for families to connect.",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
-    alt: "A group of people spending time together outdoors",
-    link: "Community centers"
-  },
-  {
-    category: "COMMUNITY SPACES",
-    title: "Meet your neighbors close to home",
-    summary: "Community centers can be a starting point for local events, family programs, and connections to support.",
-    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80",
-    alt: "Neighbors gathering together",
-    link: "Community centers"
-  }
-];
+const DEFAULT_LOCATION = "Portland, OR";
+const RESOURCE_RADIUS = 8047;
+const RESOURCE_PAGE_SIZE = 24;
+const NEWS_MAX_AGE_DAYS = 30;
+const NEWS_PROXY = "https://api.rss2json.com/v1/api.json";
+const NOMINATIM_ENDPOINT = "https://nominatim.openstreetmap.org/search";
+const RESOURCE_SEARCH_TERMS = {
+  "All resources": ["school", "library", "food bank", "grocery store", "shelter", "community center", "church", "clinic", "employment agency"],
+  "Community & faith": ["community center", "church", "community centre", "place of worship"],
+  "Food support": ["food bank", "food pantry", "grocery store", "supermarket", "food market"],
+  "Schools & learning": ["school", "college", "kindergarten"],
+  "Jobs & support": ["employment agency", "job center", "charity"],
+  "Shelters & safety": ["shelter", "homeless shelter"],
+  "Health & care": ["clinic", "health center", "pharmacy"],
+  "Libraries & public spaces": ["library"]
+};
+const categoryPhotos = {
+  "Community & faith": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80",
+  "Food support": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80",
+  "Schools & learning": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
+  "Jobs & support": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+  "Shelters & safety": "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80",
+  "Health & care": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80",
+  "Libraries & public spaces": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",
+  "Other local services": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80"
+};
+const categoryButtons = [...document.querySelectorAll(".category-chip")];
+const resourceGrid = document.querySelector("#resource-grid");
+const searchInput = document.querySelector("#resource-search");
+const resultCount = document.querySelector("#result-count");
+const resourceStatus = document.querySelector("#resource-status");
+const resourceEmptyState = document.querySelector("#empty-state");
+const showMoreButton = document.querySelector("#show-more-resources");
+const newsGrid = document.querySelector("#news-grid");
+const newsStatus = document.querySelector("#news-status");
+const newsProviderLink = document.querySelector("#news-provider-link");
+const locationDialog = document.querySelector("#location-dialog");
+let resources = [];
+let currentLocation = DEFAULT_LOCATION;
+let activeCategory = "All resources";
+let visibleCount = RESOURCE_PAGE_SIZE;
+let resourceRequestId = 0;
+let newsRequestId = 0;
+let nominatimQueue = Promise.resolve();
+let lastNominatimRequestAt = 0;
+const geocodeCache = new Map();
+const resourceCache = new Map();
 
 const pinIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 6.7c0 3.5-5 7.6-5 7.6S3 10.2 3 6.7a5 5 0 1 1 10 0Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6.5" r="1.6" stroke="currentColor" stroke-width="1.3"/></svg>';
-const clockIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.6" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.8V8l2.2 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
 const arrowIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const grid = document.querySelector("#resource-grid");
-const searchInput = document.querySelector("#resource-search");
-const categoryButtons = [...document.querySelectorAll(".category-chip")];
-const sortSelect = document.querySelector("#sort-select");
-const emptyState = document.querySelector("#empty-state");
-const resultCount = document.querySelector("#result-count");
-const newsGrid = document.querySelector("#news-grid");
-const mapFrame = document.querySelector("#google-map");
-let activeCategory = "All resources";
+function escapeHtml(value = "") {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
 
-function renderNews() {
-  newsGrid.innerHTML = communityNews.map((story) => `
-    <article class="news-card">
-      <img class="news-image" src="${story.image}" alt="${story.alt}" loading="lazy">
-      <div class="news-card-copy">
-        <div class="news-category"><span class="live-dot"></span>${story.category}</div>
-        <h3>${story.title}</h3>
-        <p>${story.summary}</p>
-        <button class="news-link" type="button" data-news-category="${story.link}">Explore nearby ${arrowIcon}</button>
-      </div>
-    </article>
-  `).join("");
+function safeHttpUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  try {
+    const trimmed = value.trim();
+    const url = new URL(trimmed.startsWith("http") ? trimmed : `https://${trimmed}`);
+    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function nominatimRequest(params) {
+  const task = nominatimQueue.then(async () => {
+    const wait = Math.max(0, 1100 - (Date.now() - lastNominatimRequestAt));
+    if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+    const response = await fetch(`${NOMINATIM_ENDPOINT}?${params}`, {
+      signal: AbortSignal.timeout(15000)
+    });
+    lastNominatimRequestAt = Date.now();
+    if (!response.ok) throw new Error(`OpenStreetMap search returned ${response.status}.`);
+    return response.json();
+  });
+  nominatimQueue = task.then(() => undefined, () => undefined);
+  return task;
+}
+
+function getLocationCoordinates(query) {
+  const key = query.toLowerCase();
+  if (geocodeCache.has(key)) return Promise.resolve(geocodeCache.get(key));
+  const params = new URLSearchParams({
+    q: query,
+    format: "jsonv2",
+    limit: "1",
+    countrycodes: "us"
+  });
+  return nominatimRequest(params).then((results) => {
+    if (!Array.isArray(results)) throw new Error("OpenStreetMap returned an invalid location result.");
+    if (!results.length) throw new Error(`No US city or ZIP code matched “${query}”.`);
+    const location = {
+      lat: Number(results[0].lat),
+      lon: Number(results[0].lon),
+      label: results[0].display_name.split(",").slice(0, 2).join(",")
+    };
+    if (!Number.isFinite(location.lat) || !Number.isFinite(location.lon)) {
+      throw new Error("The location service returned invalid coordinates.");
+    }
+    geocodeCache.set(key, location);
+    return location;
+  });
+}
+
+function resourceViewbox(center) {
+  const latitudeRadius = RESOURCE_RADIUS / 111320;
+  const longitudeRadius = latitudeRadius / Math.max(Math.cos(center.lat * Math.PI / 180), 0.1);
+  return [
+    center.lon - longitudeRadius,
+    center.lat + latitudeRadius,
+    center.lon + longitudeRadius,
+    center.lat - latitudeRadius
+  ].join(",");
+}
+
+async function fetchResourceResults(location, searchTerm, center) {
+  const cacheKey = `${location.toLowerCase()}|${searchTerm.toLowerCase()}`;
+  if (resourceCache.has(cacheKey)) return resourceCache.get(cacheKey);
+  const params = new URLSearchParams({
+    q: `${searchTerm} near ${location}`,
+    format: "jsonv2",
+    limit: "40",
+    addressdetails: "1",
+    extratags: "1",
+    namedetails: "1",
+    countrycodes: "us",
+    viewbox: resourceViewbox(center),
+    bounded: "1"
+  });
+  const results = await nominatimRequest(params);
+  if (!Array.isArray(results)) throw new Error("OpenStreetMap returned an invalid place list.");
+  resourceCache.set(cacheKey, results);
+  return results;
+}
+
+function distanceMiles(a, b) {
+  const radians = (degrees) => degrees * Math.PI / 180;
+  const latDelta = radians(b.lat - a.lat);
+  const lonDelta = radians(b.lon - a.lon);
+  const arc = Math.sin(latDelta / 2) ** 2
+    + Math.cos(radians(a.lat)) * Math.cos(radians(b.lat)) * Math.sin(lonDelta / 2) ** 2;
+  return 3958.8 * 2 * Math.atan2(Math.sqrt(arc), Math.sqrt(1 - arc));
+}
+
+function resourceCategory(tags) {
+  const type = tags.amenity || tags.office || tags.leisure || tags.social_facility || tags.shop || "";
+  if (/shelter|homeless|women_shelter/.test(`${type} ${tags.social_facility || ""}`) || tags.emergency === "shelter") return "Shelters & safety";
+  if (/food|supermarket|grocery|convenience|market|bakery/.test(`${type} ${tags.social_facility || ""}`)) return "Food support";
+  if (/school|college|university|kindergarten|childcare/.test(type)) return "Schools & learning";
+  if (/library/.test(type)) return "Libraries & public spaces";
+  if (/clinic|hospital|doctors|dentist|pharmacy/.test(type)) return "Health & care";
+  if (/employment_agency|charity/.test(type)) return "Jobs & support";
+  if (/place_of_worship|community_centre|social_facility/.test(type)) return "Community & faith";
+  return "Other local services";
+}
+
+function typeLabel(tags) {
+  const type = tags.amenity || tags.office || tags.leisure || tags.social_facility || tags.shop || "community service";
+  return type.replaceAll("_", " ");
+}
+
+function resourceAddress(tags) {
+  const street = [tags["addr:housenumber"], tags["addr:street"]].filter(Boolean).join(" ");
+  return [street, tags["addr:suburb"] || tags["addr:city"] || tags["addr:postcode"]].filter(Boolean).join(", ")
+    || tags["addr:full"] || "";
+}
+
+function resourceDescription(resource) {
+  const benefits = {
+    "Community & faith": "community connection, faith-based gatherings, or local support; offerings vary by organization",
+    "Food support": "food shopping, food assistance, or food-related services",
+    "Schools & learning": "schooling, early learning, or educational programs",
+    "Jobs & support": "employment assistance or charitable support",
+    "Shelters & safety": "shelter, safety, or social support",
+    "Health & care": "healthcare or related services",
+    "Libraries & public spaces": "books, learning, public space, or library services",
+    "Other local services": `${resource.type} services`
+  };
+  const facts = [];
+  const expectedDetails = {
+    school: "Ask about grade levels, enrollment, and admissions.",
+    college: "Ask about courses, entry requirements, and student support.",
+    university: "Ask about programs, admissions, and student services.",
+    kindergarten: "Ask about age ranges, enrollment, and program hours.",
+    childcare: "Ask about ages served, availability, and licensing.",
+    library: "Ask about public access, borrowing, computers, and program hours.",
+    food_bank: "Ask about distribution times, eligibility, and what to bring.",
+    shelter: "Ask about intake, availability, eligibility, and check-in hours before traveling.",
+    clinic: "Ask which services are offered, whether appointments are needed, and what they cost.",
+    doctors: "Ask about appointment availability, accepted coverage, and services.",
+    hospital: "Confirm the department and care service you need before visiting.",
+    dentist: "Ask about appointment availability, accepted coverage, and services.",
+    pharmacy: "Ask about prescription services and pharmacy hours.",
+    employment_agency: "Ask about job-search services, appointments, eligibility, and any fees.",
+    charity: "Ask what support is available, who is eligible, and whether an appointment is needed.",
+    place_of_worship: "Ask about gathering times and community programs; offerings vary by congregation.",
+    community_centre: "Ask about current programs, public access, and registration requirements.",
+    supermarket: "Expect grocery shopping; check current hours and payment options.",
+    grocery: "Expect grocery shopping; check current hours and payment options."
+  };
+  if (resource.tags.opening_hours) facts.push(`Listed hours: ${resource.tags.opening_hours}.`);
+  else facts.push("Hours are not listed; contact the organization before visiting.");
+  if (resource.tags.wheelchair === "yes") facts.push("The map record marks wheelchair access.");
+  if (resource.tags.fee === "no") facts.push("The map record indicates no fee.");
+  const followUp = expectedDetails[resource.type.replaceAll(" ", "_")] || "Ask which services are available and whether eligibility or an appointment is required.";
+  return `<p class="card-description"><strong>Useful for:</strong> ${escapeHtml(benefits[resource.category])}.</p>
+    <p class="card-expect"><strong>What to expect:</strong> OpenStreetMap classifies this place as a ${escapeHtml(resource.type)}. ${escapeHtml(followUp)} ${escapeHtml(facts.join(" "))} Confirm details with the organization.</p>`;
+}
+
+function resourceImage(tags, category) {
+  if (tags.image) {
+    const imageUrl = safeHttpUrl(tags.image);
+    if (imageUrl) return { url: imageUrl, illustrative: false };
+  }
+  if (tags.wikimedia_commons) {
+    const file = tags.wikimedia_commons.replace(/^File:/i, "").trim();
+    if (file) return {
+      url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=900`,
+      illustrative: false
+    };
+  }
+  return { url: categoryPhotos[category] || categoryPhotos["Other local services"], illustrative: true };
+}
+
+function normalizeResource(element, center) {
+  const extra = element.extratags || {};
+  const type = element.type || "community service";
+  const tags = { ...extra, name: element.name || element.namedetails?.name || "" };
+  if (element.class === "amenity") tags.amenity = type;
+  else if (element.class === "office") tags.office = type;
+  else if (element.class === "leisure") tags.leisure = type;
+  else if (element.class === "shop") tags.shop = type;
+  else if (element.class === "social_facility") tags.social_facility = type;
+  if (element.address) {
+    tags["addr:housenumber"] = element.address.house_number || "";
+    tags["addr:street"] = element.address.road || "";
+    tags["addr:suburb"] = element.address.suburb || element.address.neighbourhood || "";
+    tags["addr:city"] = element.address.city || element.address.town || element.address.village || "";
+    tags["addr:postcode"] = element.address.postcode || "";
+  }
+  const coordinates = { lat: Number(element.lat), lon: Number(element.lon) };
+  if (!tags.name || !Number.isFinite(coordinates.lat) || !Number.isFinite(coordinates.lon)) return null;
+  const category = resourceCategory(tags);
+  const image = resourceImage(tags, category);
+  const website = safeHttpUrl(tags.website || tags["contact:website"]);
+  const phone = tags.phone || tags["contact:phone"];
+  const featureId = element.osm_id || element.place_id || `${coordinates.lat}-${coordinates.lon}-${tags.name}`;
+  return {
+    id: `${element.osm_type || "place"}-${featureId}`,
+    name: tags.name,
+    category,
+    type: typeLabel(tags),
+    tags,
+    image,
+    website,
+    phone,
+    address: resourceAddress(tags),
+    distance: distanceMiles(center, coordinates),
+    searchText: `${tags.name} ${category} ${typeLabel(tags)} ${Object.values(tags).join(" ")}`.toLowerCase()
+  };
+}
+
+async function loadResources(query = currentLocation, searchTerm = "") {
+  const requestId = ++resourceRequestId;
+  const status = document.querySelector("#resource-status");
+  status.textContent = `Finding mapped places near ${query}…`;
+  resultCount.textContent = "";
+  resourceGrid.innerHTML = "";
+  resourceEmptyState.hidden = true;
+  showMoreButton.hidden = true;
+  try {
+    const center = await getLocationCoordinates(query);
+    const normalizedSearch = searchTerm.toLowerCase();
+    const searchTerms = /food|grocery|pantry|market/.test(normalizedSearch)
+      ? RESOURCE_SEARCH_TERMS["Food support"]
+      : /shelter|homeless|warming/.test(normalizedSearch)
+        ? RESOURCE_SEARCH_TERMS["Shelters & safety"]
+        : [searchTerm];
+    const terms = searchTerm
+      ? [...new Set(searchTerms.filter(Boolean))]
+      : (RESOURCE_SEARCH_TERMS[activeCategory] || RESOURCE_SEARCH_TERMS["All resources"]);
+    const elements = [];
+    let failedTerms = 0;
+    let consecutiveFailures = 0;
+    for (const [index, term] of terms.entries()) {
+      if (requestId !== resourceRequestId) return;
+      status.textContent = `Searching ${term} near ${query} (${index + 1} of ${terms.length})…`;
+      try {
+        elements.push(...await fetchResourceResults(query, term, center));
+        consecutiveFailures = 0;
+      } catch {
+        failedTerms += 1;
+        consecutiveFailures += 1;
+        if (consecutiveFailures === 2) break;
+      }
+    }
+    if (requestId !== resourceRequestId) return;
+    resources = elements
+      .map((element) => normalizeResource(element, center))
+      .filter(Boolean)
+      .filter((resource) => resource.distance <= RESOURCE_RADIUS / 1609.344)
+      .filter((resource, index, list) => list.findIndex((other) => other.id === resource.id) === index);
+    if (!resources.length && failedTerms > 0) {
+      throw new Error("OpenStreetMap could not load nearby places. Please try again or search Google Maps.");
+    }
+    currentLocation = query;
+    status.textContent = `${resources.length} mapped places found within 5 miles of ${center.label}.${failedTerms ? " Some category searches were unavailable." : ""} Coverage varies by area.`;
+    renderResources();
+  } catch (error) {
+    if (requestId !== resourceRequestId) return;
+    resources = [];
+    status.textContent = `${error.message} You can still search Google Maps for nearby places.`;
+    resourceGrid.innerHTML = "";
+    resourceEmptyState.hidden = false;
+    resultCount.textContent = "";
+    showMoreButton.hidden = true;
+  }
+}
+
+function visibleResources() {
+  const query = searchInput.value.trim().toLowerCase();
+  let matches = resources.filter((resource) => {
+    const categoryMatches = activeCategory === "All resources" || resource.category === activeCategory;
+    const searchMatches = !query || resource.searchText.includes(query);
+    return categoryMatches && searchMatches;
+  });
+  if (document.querySelector("#sort-select").value === "name") {
+    matches = matches.sort((a, b) => a.name.localeCompare(b.name));
+  } else {
+    matches = matches.sort((a, b) => a.distance - b.distance);
+  }
+  return matches;
+}
+
+function renderResources() {
+  const matches = visibleResources();
+  const visible = matches.slice(0, visibleCount);
+  resultCount.innerHTML = `Showing <strong>${visible.length}</strong> of ${matches.length} mapped places`;
+  resourceEmptyState.hidden = matches.length > 0;
+  resourceGrid.hidden = matches.length === 0;
+  showMoreButton.hidden = visible.length >= matches.length;
+  showMoreButton.textContent = `Show more places (${matches.length - visible.length} left)`;
+  resourceGrid.innerHTML = visible.map((resource) => {
+    const contact = resource.website
+      ? `<a class="resource-contact" href="${escapeHtml(resource.website)}" target="_blank" rel="noopener noreferrer">Organization website ${arrowIcon}</a>`
+      : resource.phone ? `<a class="resource-contact" href="tel:${escapeHtml(resource.phone)}">Call ${escapeHtml(resource.phone)}</a>` : "";
+    return `
+      <article class="resource-card">
+        <img class="resource-image" src="${escapeHtml(resource.image.url)}" data-illustrative="${resource.image.illustrative}" data-fallback="${escapeHtml(categoryPhotos[resource.category] || categoryPhotos["Other local services"])}" alt="${resource.image.illustrative ? "Illustrative photo for" : "Photo for"} ${escapeHtml(resource.name)}" loading="lazy" referrerpolicy="no-referrer">
+        <div class="resource-card-body">
+          <div class="card-top">
+            <span class="card-badge">${escapeHtml(resource.category)}</span>
+            <span class="photo-note" ${resource.image.illustrative ? "" : "hidden"}>Illustrative photo</span>
+          </div>
+          <h3>${escapeHtml(resource.name)}</h3>
+          ${resourceDescription(resource)}
+          <div class="card-detail"><span>${pinIcon}${resource.distance.toFixed(1)} mi · ${escapeHtml(resource.address || "Address not listed")}</span></div>
+          ${contact}
+        </div>
+      </article>`;
+  }).join("");
+  resourceGrid.querySelectorAll(".resource-image").forEach((image) => {
+    image.addEventListener("error", () => {
+      if (image.dataset.illustrative === "true") return;
+      image.dataset.illustrative = "true";
+      image.src = image.dataset.fallback;
+      image.alt = `Illustrative photo for ${image.closest(".resource-card").querySelector("h3").textContent}`;
+      image.closest(".resource-card").querySelector(".photo-note").hidden = false;
+    }, { once: true });
+  });
+}
+
+function newsQueryUrl(location, phrase) {
+  const date = new Date(Date.now() - NEWS_MAX_AGE_DAYS * 86400000).toISOString().slice(0, 10);
+  const googleFeed = new URL("https://news.google.com/rss/search");
+  googleFeed.searchParams.set("q", `"${location}" ${phrase} after:${date}`);
+  googleFeed.searchParams.set("hl", "en-US");
+  googleFeed.searchParams.set("gl", "US");
+  googleFeed.searchParams.set("ceid", "US:en");
+  const proxy = new URL(NEWS_PROXY);
+  proxy.searchParams.set("rss_url", googleFeed.toString());
+  return proxy;
+}
+
+function plainText(html = "") {
+  const documentFragment = new DOMParser().parseFromString(html, "text/html");
+  return (documentFragment.body.textContent || "").replace(/\s+/g, " ").trim();
+}
+
+function newsSource(item) {
+  const description = plainText(item.description || "");
+  const match = `${item.title || ""} ${description}`.match(/(?:\s-\s|\s{2,})([^-–—]+)$/);
+  return (item.author || match?.[1] || "News publisher").trim();
+}
+
+function newsSummary(item, source) {
+  const description = plainText(item.description || "");
+  const title = (item.title || "").trim();
+  return description.replace(title, "").replace(source, "").trim() || "Open the publisher’s report for the full story.";
+}
+
+async function fetchNewsFeed(location, phrase) {
+  const response = await fetch(newsQueryUrl(location, phrase));
+  if (!response.ok) throw new Error(`News provider returned ${response.status}.`);
+  const feed = await response.json();
+  if (feed.status !== "ok" || !Array.isArray(feed.items)) {
+    throw new Error(feed.message || "News provider returned an invalid feed.");
+  }
+  return feed.items;
+}
+
+async function loadNews(location = currentLocation) {
+  const requestId = ++newsRequestId;
+  newsStatus.textContent = `Searching recent news near ${location}…`;
+  newsGrid.innerHTML = "";
+  newsProviderLink.hidden = false;
+  const providerSearch = new URL("https://news.google.com/search");
+  providerSearch.searchParams.set("q", `"${location}" community`);
+  providerSearch.searchParams.set("hl", "en-US");
+  providerSearch.searchParams.set("gl", "US");
+  providerSearch.searchParams.set("ceid", "US:en");
+  newsProviderLink.href = providerSearch.toString();
+  const searches = [
+    "community OR neighborhood OR local",
+    "shelter OR warming center OR food pantry",
+    "fundraiser OR church OR school OR library"
+  ];
+  const results = await Promise.allSettled(searches.map((phrase) => fetchNewsFeed(location, phrase)));
+  if (requestId !== newsRequestId) return;
+  const failedSearches = results.filter((result) => result.status === "rejected").length;
+  const cutoff = Date.now() - NEWS_MAX_AGE_DAYS * 86400000;
+  const stories = results
+    .filter((result) => result.status === "fulfilled")
+    .flatMap((result) => result.value)
+    .map((item) => ({ ...item, date: new Date(item.pubDate) }))
+    .filter((item) => item.title && safeHttpUrl(item.link) && Number.isFinite(item.date.getTime()) && item.date.getTime() >= cutoff && item.date.getTime() <= Date.now() + 86400000)
+    .sort((a, b) => b.date - a.date)
+    .filter((item, index, list) => list.findIndex((other) => other.link === item.link) === index)
+    .slice(0, 30);
+  if (!stories.length) {
+    newsStatus.textContent = failedSearches === searches.length
+      ? "Recent news could not be loaded. Try Google News directly using the link below."
+      : `No headlines from the last 30 days were found for ${location}. Try a nearby city or ZIP.`;
+    return;
+  }
+  newsStatus.textContent = `Showing ${stories.length} recent headlines for ${location} from Google News.${failedSearches ? " Some searches did not load." : ""}`;
+  newsGrid.innerHTML = stories.map((item) => {
+    const source = newsSource(item);
+    return `
+      <article class="news-card">
+        <div class="news-category"><span class="live-dot"></span>${escapeHtml(source)}</div>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p class="news-date">${escapeHtml(new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(item.date))}</p>
+        <p>${escapeHtml(newsSummary(item, source))}</p>
+        <a class="news-link" href="${escapeHtml(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer">Read the report ${arrowIcon}</a>
+      </article>`;
+  }).join("");
 }
 
 function showView(view) {
@@ -385,55 +478,21 @@ function showView(view) {
 
 function updateMap(query, location) {
   const search = new URL("https://www.google.com/maps");
-  search.searchParams.set("q", `${query || "community resources"} near ${location || "Portland, OR"}`);
+  search.searchParams.set("q", `${query || "community resources"} near ${location || DEFAULT_LOCATION}`);
   search.searchParams.set("output", "embed");
+  const mapFrame = document.querySelector("#google-map");
   mapFrame.src = search.toString();
-  mapFrame.title = `Google Maps search for ${query || "community resources"} near ${location || "Portland, OR"}`;
+  mapFrame.title = `Google Maps search for ${query || "community resources"} near ${location || DEFAULT_LOCATION}`;
 }
 
-categoryButtons.forEach((button) => {
-  button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory));
-});
-
-function visibleResources() {
-  const query = searchInput.value.trim().toLowerCase();
-  const matches = resources.filter((resource) => {
-    const categoryMatches = activeCategory === "All resources" || resource.category === activeCategory;
-    const searchMatches = !query || `${resource.name} ${resource.category} ${resource.description} ${resource.address} ${resource.tag} ${resource.search}`.toLowerCase().includes(query);
-    return categoryMatches && searchMatches;
-  });
-
-  if (sortSelect.value === "distance") matches.sort((a, b) => a.distance - b.distance);
-  if (sortSelect.value === "name") matches.sort((a, b) => a.name.localeCompare(b.name));
-  return matches;
-}
-
-function renderResources() {
-  const matches = visibleResources();
-  resultCount.innerHTML = `Showing <strong>${matches.length}</strong> Portland sample ${matches.length === 1 ? "option" : "options"}`;
-  emptyState.hidden = matches.length > 0;
-  grid.hidden = matches.length === 0;
-  grid.innerHTML = matches.map((resource) => `
-    <article class="resource-card">
-      <img class="resource-image" src="${resource.image}" alt="" loading="lazy">
-      <div class="resource-card-body">
-        <div class="card-top">
-          <span class="category-icon" aria-hidden="true">${resource.icon}</span>
-          <span class="card-badge ${resource.badgeStyle}">${resource.badge}</span>
-        </div>
-        <h3>${resource.name}</h3>
-        <p class="card-description">${resource.description}</p>
-        <div class="card-detail">
-          <span>${pinIcon}${resource.distance.toFixed(1)} mi · ${resource.address}</span>
-          <span>${clockIcon}${resource.schedule}</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-tag">${resource.tag}</span>
-          <button class="details-button" type="button" aria-label="Learn more about ${resource.name}" data-resource="${resource.name}">Learn more ${arrowIcon}</button>
-        </div>
-      </div>
-    </article>
-  `).join("");
+function updateLocationLabels(location) {
+  currentLocation = location;
+  document.querySelector("#location-label").textContent = location;
+  document.querySelector("#news-location-label").textContent = location;
+  document.querySelector("#map-location-label").textContent = location;
+  document.querySelector("#resource-location").value = location;
+  document.querySelector("#map-location-input").value = location;
+  document.querySelector("#location-input").value = location;
 }
 
 function setCategory(category) {
@@ -441,105 +500,101 @@ function setCategory(category) {
   if (button) button.click();
 }
 
-document.querySelectorAll('[role="tab"][data-view]').forEach((button) => {
-  button.addEventListener("click", () => showView(button.dataset.view));
-});
-document.querySelectorAll('button[data-view]:not([role="tab"])').forEach((button) => {
-  button.addEventListener("click", () => showView(button.dataset.view));
-});
-
-document.querySelector("#search-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const location = document.querySelector("#resource-location").value.trim();
-  if (location) {
-    document.querySelector("#location-label").textContent = location;
-    document.querySelector("#map-location-label").textContent = location;
-    document.querySelector("#map-location-input").value = location;
-    updateMap(searchInput.value.trim() || "community resources", location);
-  }
-  renderResources();
-});
-document.querySelector("#show-map-results").addEventListener("click", () => {
-  const location = document.querySelector("#resource-location").value.trim();
-  const query = searchInput.value.trim() || "community resources";
-  if (!location) return;
-  document.querySelector("#location-label").textContent = location;
-  document.querySelector("#map-location-label").textContent = location;
-  document.querySelector("#map-location-input").value = location;
-  document.querySelector("#map-query").value = query;
-  updateMap(query, location);
-  showView("map");
-});
-searchInput.addEventListener("input", renderResources);
 categoryButtons.forEach((button) => {
+  button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory));
   button.addEventListener("click", () => {
     activeCategory = button.dataset.category;
+    visibleCount = RESOURCE_PAGE_SIZE;
     categoryButtons.forEach((chip) => {
       const selected = chip === button;
       chip.classList.toggle("active", selected);
       chip.setAttribute("aria-pressed", String(selected));
     });
-    renderResources();
+    loadResources(currentLocation);
   });
 });
-sortSelect.addEventListener("change", renderResources);
 
+document.querySelectorAll('[role="tab"][data-view]').forEach((button) => {
+  button.addEventListener("click", () => showView(button.dataset.view));
+});
+document.querySelector("#search-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const location = document.querySelector("#resource-location").value.trim();
+  const query = searchInput.value.trim();
+  if (!location) return;
+  const locationChanged = location.toLowerCase() !== currentLocation.toLowerCase();
+  updateLocationLabels(location);
+  updateMap(query || "community resources", location);
+  visibleCount = RESOURCE_PAGE_SIZE;
+  if (locationChanged) {
+    await Promise.all([loadNews(location), loadResources(location, query)]);
+  } else {
+    await loadResources(location, query);
+  }
+  renderResources();
+});
+searchInput.addEventListener("input", () => {
+  visibleCount = RESOURCE_PAGE_SIZE;
+  renderResources();
+});
+document.querySelector("#sort-select").addEventListener("change", renderResources);
+showMoreButton.addEventListener("click", () => {
+  visibleCount += RESOURCE_PAGE_SIZE;
+  renderResources();
+});
 document.querySelector("#reset-search").addEventListener("click", () => {
   searchInput.value = "";
   activeCategory = "All resources";
+  visibleCount = RESOURCE_PAGE_SIZE;
   categoryButtons.forEach((button) => {
     const selected = button.dataset.category === activeCategory;
     button.classList.toggle("active", selected);
     button.setAttribute("aria-pressed", String(selected));
   });
-  sortSelect.value = "recommended";
-  renderResources();
+  loadResources(currentLocation);
   searchInput.focus();
 });
-
-document.querySelector("#resource-grid").addEventListener("click", (event) => {
-  const button = event.target.closest("[data-resource]");
-  if (!button) return;
-  const resource = resources.find((item) => item.name === button.dataset.resource);
-  if (!resource) return;
-  window.alert(`${resource.name}\n\n${resource.description}\n\n${resource.address}\n${resource.schedule}\n\nSample listing — please contact the organization to confirm current details.`);
+document.querySelector("#show-map-results").addEventListener("click", () => {
+  const location = document.querySelector("#resource-location").value.trim();
+  const query = searchInput.value.trim() || "community resources";
+  const locationChanged = location.toLowerCase() !== currentLocation.toLowerCase();
+  updateMap(query, location);
+  document.querySelector("#map-query").value = query;
+  updateLocationLabels(location);
+  showView("map");
+  if (locationChanged) {
+    loadNews(location);
+    loadResources(location);
+  }
 });
-
-newsGrid.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-news-category]");
-  if (!button) return;
-  showView("resources");
-  setCategory(button.dataset.newsCategory);
-});
-
-const locationDialog = document.querySelector("#location-dialog");
+document.querySelector("#refresh-news").addEventListener("click", () => loadNews(currentLocation));
 document.querySelector("#location-button").addEventListener("click", () => {
-  document.querySelector("#location-input").value = document.querySelector("#location-label").textContent;
+  document.querySelector("#location-input").value = currentLocation;
   locationDialog.showModal();
 });
-document.querySelector("#location-form").addEventListener("submit", (event) => {
+document.querySelector("#location-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const location = document.querySelector("#location-input").value.trim();
   if (!location) return;
-  document.querySelector("#location-label").textContent = location;
-  document.querySelector("#map-location-label").textContent = location;
-  document.querySelector("#resource-location").value = location;
-  document.querySelector("#map-location-input").value = location;
+  updateLocationLabels(location);
   updateMap("community resources", location);
   locationDialog.close();
+  await Promise.all([loadNews(location), loadResources(location)]);
 });
-
-document.querySelector("#map-search-form").addEventListener("submit", (event) => {
+document.querySelector("#map-search-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const location = document.querySelector("#map-location-input").value.trim();
   const query = document.querySelector("#map-query").value.trim();
   if (!location) return;
-  document.querySelector("#location-label").textContent = location;
-  document.querySelector("#map-location-label").textContent = location;
-  document.querySelector("#resource-location").value = location;
-  document.querySelector("#location-input").value = location;
+  const locationChanged = location.toLowerCase() !== currentLocation.toLowerCase();
+  updateLocationLabels(location);
   updateMap(query, location);
+  if (locationChanged) {
+    await Promise.all([loadNews(location), loadResources(location)]);
+  }
 });
 
-renderNews();
-renderResources();
+updateLocationLabels(DEFAULT_LOCATION);
+updateMap("community resources", DEFAULT_LOCATION);
+loadNews(DEFAULT_LOCATION);
+loadResources(DEFAULT_LOCATION);
