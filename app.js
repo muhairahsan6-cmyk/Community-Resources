@@ -203,6 +203,8 @@ function resourceDescription(resource) {
     charity: "Ask what support is available, who is eligible, and whether an appointment is needed.",
     place_of_worship: "Ask about gathering times and community programs; offerings vary by congregation.",
     community_centre: "Ask about current programs, public access, and registration requirements.",
+    food_market: "Ask what food is available, how to shop there, and which payment options are accepted.",
+    grocery_store: "Expect grocery shopping; check current hours and payment options.",
     supermarket: "Expect grocery shopping; check current hours and payment options.",
     grocery: "Expect grocery shopping; check current hours and payment options."
   };
